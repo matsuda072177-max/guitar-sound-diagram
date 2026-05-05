@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>冷たい頬 — ギター音作り図解</title>
+  <style>
+    :root {
+      --bg: #0f0f14;
+      --surface: #1a1a24;
+      --surface2: #22223a;
+      --accent: #e8a030;
+      --accent2: #7b68ee;
+      --text: #f0f0f0;
+      --muted: #8888aa;
+      --cable-on: #e8a030;
+      --cable-off: #252535;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif;
+      min-height: 100vh;
+      padding: 48px 20px 72px;
+    }
+
+    /* ── Header ── */
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .header-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      background: linear-gradient(135deg, #f0f0f0, #aaaacc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .header-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+
+    .yt-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #ff0000;
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .yt-link:hover { opacity: 0.85; transform: translateY(-1px); }
+
+    .usage-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(78,205,196,0.12);
+      border: 1px solid rgba(78,205,196,0.3);
+      color: #4ecdc4;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 7px 16px;
+      border-radius: 50px;
+      letter-spacing: 0.05em;
+    }
+
+    /* ── Chain ── */
+    .chain {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Endpoint */
+    .endpoint {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-radius: 50px;
+      padding: 14px 28px;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      transition: all 0.3s;
+    }
+
+    .endpoint.ep-on {
+      background: var(--surface2);
+      border: 2px solid var(--accent2);
+      color: var(--accent2);
+    }
+
+    .endpoint.ep-off {
+      background: rgba(26,26,36,0.4);
+      border: 2px solid #252535;
+      color: #333355;
+    }
+
+    .endpoint .icon { font-size: 1.4rem; }
+
+    /* Cable */
+    .cable {
+      width: 4px;
+      height: 40px;
+      border-radius: 2px;
+      position: relative;
+      transition: background 0.3s;
+    }
+
+    .cable.on {
+      background: linear-gradient(to bottom, var(--cable-on), color-mix(in srgb, var(--cable-on) 55%, transparent));
+    }
+
+    .cable.off {
+      background: linear-gradient(to bottom, var(--cable-off), transparent);
+    }
+
+    .cable::before,
+    .cable::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      transition: background 0.3s;
+    }
+
+    .cable.on::before,
+    .cable.on::after  { background: var(--cable-on); }
+    .cable.off::before,
+    .cable.off::after { background: var(--cable-off); }
+
+    .cable::before { top: -5px; }
+    .cable::after  { bottom: -5px; }
+
+    /* Pedal card */
+    .pedal {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      border-radius: 16px;
+      padding: 18px 24px;
+      width: 100%;
+      max-width: 640px;
+      position: relative;
+      transition: opacity 0.3s, filter 0.3s, transform 0.2s, box-shadow 0.2s;
+    }
+
+    /* ON */
+    .pedal.on {
+      background: var(--surface);
+      border: 1.5px solid transparent;
+      opacity: 1;
+      filter: none;
+    }
+
+    /* OFF */
+    .pedal.off {
+      background: rgba(26,26,36,0.5);
+      border: 1.5px solid #1e1e2e;
+      opacity: 0.25;
+      filter: grayscale(0.85);
+    }
+
+    .pedal.on:hover {
+      transform: translateY(-3px);
+    }
+
+    /* ON indicator */
+    .on-dot {
+      position: absolute;
+      top: 13px;
+      right: 18px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #4caf50;
+      box-shadow: 0 0 10px #4caf50, 0 0 20px rgba(76,175,80,0.4);
+    }
+
+    /* Category border colors (only on .on) */
+    .pedal.on[data-cat="tuner"]  { border-color: #4fc3f7; box-shadow: 0 0 0 0 rgba(79,195,247,0); }
+    .pedal.on[data-cat="comp"]   { border-color: #81c784; }
+    .pedal.on[data-cat="boost"]  { border-color: #ffd54f; }
+    .pedal.on[data-cat="drive"]  { border-color: #ff8a65; }
+    .pedal.on[data-cat="dist"]   { border-color: #ef5350; }
+    .pedal.on[data-cat="amp"]    { border-color: #ce93d8; }
+    .pedal.on[data-cat="multi"]  { border-color: #7b68ee; }
+    .pedal.on[data-cat="volume"] { border-color: #f06292; }
+
+    .pedal.on[data-cat="tuner"]:hover  { box-shadow: 0 8px 28px rgba(79,195,247,0.25); }
+    .pedal.on[data-cat="comp"]:hover   { box-shadow: 0 8px 28px rgba(129,199,132,0.25); }
+    .pedal.on[data-cat="boost"]:hover  { box-shadow: 0 8px 28px rgba(255,213,79,0.25); }
+    .pedal.on[data-cat="drive"]:hover  { box-shadow: 0 8px 28px rgba(255,138,101,0.25); }
+    .pedal.on[data-cat="dist"]:hover   { box-shadow: 0 8px 28px rgba(239,83,80,0.25); }
+    .pedal.on[data-cat="amp"]:hover    { box-shadow: 0 8px 28px rgba(206,147,216,0.25); }
+    .pedal.on[data-cat="multi"]:hover  { box-shadow: 0 8px 28px rgba(123,104,238,0.25); }
+    .pedal.on[data-cat="volume"]:hover { box-shadow: 0 8px 28px rgba(240,98,146,0.25); }
+
+    /* Pedal icon */
+    .pedal-icon {
+      font-size: 2rem;
+      min-width: 52px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: var(--surface2);
+    }
+
+    .pedal.off .pedal-icon { background: rgba(34,34,58,0.4); }
+
+    /* Step badge */
+    .step-badge {
+      position: absolute;
+      top: -10px;
+      left: 20px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      border-radius: 20px;
+      padding: 2px 10px;
+      color: #000;
+    }
+
+    .pedal.on  .step-badge { background: var(--accent); }
+    .pedal.off .step-badge { background: #2a2a3a; color: #444466; }
+
+    .pedal-info { flex: 1; }
+
+    .pedal-brand {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .pedal-name {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .pedal-cat-label {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 2px 10px;
+      border-radius: 20px;
+    }
+
+    .pedal.on[data-cat="tuner"]  .pedal-cat-label { background: rgba(79,195,247,0.15);  color: #4fc3f7; }
+    .pedal.on[data-cat="comp"]   .pedal-cat-label { background: rgba(129,199,132,0.15); color: #81c784; }
+    .pedal.on[data-cat="boost"]  .pedal-cat-label { background: rgba(255,213,79,0.15);  color: #ffd54f; }
+    .pedal.on[data-cat="drive"]  .pedal-cat-label { background: rgba(255,138,101,0.15); color: #ff8a65; }
+    .pedal.on[data-cat="dist"]   .pedal-cat-label { background: rgba(239,83,80,0.15);   color: #ef5350; }
+    .pedal.on[data-cat="amp"]    .pedal-cat-label { background: rgba(206,147,216,0.15); color: #ce93d8; }
+    .pedal.on[data-cat="multi"]  .pedal-cat-label { background: rgba(123,104,238,0.15); color: #7b68ee; }
+    .pedal.on[data-cat="volume"] .pedal-cat-label { background: rgba(240,98,146,0.15);  color: #f06292; }
+
+    .pedal.off .pedal-cat-label { background: rgba(42,42,58,0.5); color: #44445a; }
+
+    .pedal-note {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .pedal.off .pedal-note { color: #333350; }
+
+    /* ── Legend / hint ── */
+    .hint {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      margin-top: 44px;
+    }
+
+    .hint-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .hint-dot-on {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: #4caf50;
+      box-shadow: 0 0 6px #4caf50;
+    }
+
+    .hint-dot-off {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: #252535;
+    }
+
+    @media (max-width: 500px) {
+      .pedal { padding: 14px 16px; gap: 14px; }
+      .pedal-name { font-size: 0.9rem; }
+      header h1 { font-size: 1.6rem; }
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 0.72rem;
+      color: #333355;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-label">Guitar Sound Diagram</div>
+  <h1>冷たい頬</h1>
+  <div class="header-meta">
+    <a class="yt-link" href="https://youtu.be/AiFGsavCdtY" target="_blank" rel="noopener">
+      ▶ YouTubeで見る
+    </a>
+    <div class="usage-badge">
+      🟢 全編通して同じセッティング
+    </div>
+  </div>
+</header>
+
+<div class="chain" id="chain"></div>
+
+<div class="hint">
+  <div class="hint-item"><div class="hint-dot-on"></div>ON（使用）</div>
+  <div class="hint-item"><div class="hint-dot-off"></div>OFF（未使用）</div>
+</div>
+
+<footer>Signal flows top → bottom</footer>
+
+<script>
+  /* ─────────────────────────────────────────
+     この曲で使用したペダル構成
+     onSteps に含まれるSTEPのみ ON 表示
+  ───────────────────────────────────────── */
+  const onSteps = new Set([1, 2, 6]);
+
+  const pedals = [
+    {
+      step: 1,
+      cat: "tuner",
+      icon: "🎯",
+      brand: "TC ELECTRONIC",
+      name: "Polytune 3",
+      catLabel: "チューナー",
+      note: "ポリフォニック対応 — 全弦同時チューニング可能"
+    },
+    {
+      step: 2,
+      cat: "comp",
+      icon: "📊",
+      brand: "BOSS",
+      name: "CP-1X Compressor",
+      catLabel: "コンプレッサー",
+      note: "マルチバンドコンプ — 弾き心地とサスティンをコントロール"
+    },
+    {
+      step: 3,
+      cat: "boost",
+      icon: "⬆️",
+      brand: "MXR",
+      name: "CSP027 Timmy Overdrive",
+      catLabel: "ブースター",
+      note: "クリーンブーストとして使用 — 後段の歪みをプッシュ"
+    },
+    {
+      step: 4,
+      cat: "drive",
+      icon: "🔥",
+      brand: "kgrharmony Craft shop",
+      name: "MOS Drive（3バンドEQ搭載）",
+      catLabel: "オーバードライブ",
+      note: "3バンドEQ内蔵 — メインの歪みとして使用"
+    },
+    {
+      step: 5,
+      cat: "dist",
+      icon: "💥",
+      brand: "PEDAL FREAKS",
+      name: "BE-1D",
+      catLabel: "ディストーション",
+      note: "ヘビーなサウンド用 — ディストーションチャンネル担当"
+    },
+    {
+      step: 6,
+      cat: "amp",
+      icon: "🔊",
+      brand: "STRYMON",
+      name: "IRIDIUM",
+      catLabel: "アンプシュミレーター",
+      note: "アンプ・キャビネット・マイクシミュを1台に集約"
+    },
+    {
+      step: 7,
+      cat: "multi",
+      icon: "🖥️",
+      brand: "Line 6",
+      name: "HX Stomp",
+      catLabel: "マルチエフェクター",
+      note: "モジュレーション・ディレイ・リバーブ等を担当"
+    },
+    {
+      step: 8,
+      cat: "volume",
+      icon: "🦶",
+      brand: "BOSS",
+      name: "FV-500L",
+      catLabel: "ボリュームペダル",
+      note: "最終段でマスターボリュームをコントロール"
+    },
+  ];
+
+  /* ─────────────────────────────────────────
+     DOM 構築
+  ───────────────────────────────────────── */
+  const chain = document.getElementById('chain');
+
+  function makeCable(isOn) {
+    const el = document.createElement('div');
+    el.className = `cable ${isOn ? 'on' : 'off'}`;
+    return el;
+  }
+
+  // Guitar
+  const guitar = document.createElement('div');
+  guitar.className = 'endpoint ep-on';
+  guitar.innerHTML = '<span class="icon">🎸</span> GUITAR';
+  chain.appendChild(guitar);
+
+  pedals.forEach((p, i) => {
+    // Cable before this pedal
+    // ON if both the previous node and this pedal are active
+    const prevOn = i === 0 ? true : onSteps.has(pedals[i - 1].step);
+    const thisOn = onSteps.has(p.step);
+    chain.appendChild(makeCable(prevOn && thisOn));
+
+    const isOn = onSteps.has(p.step);
+    const card = document.createElement('div');
+    card.className = `pedal ${isOn ? 'on' : 'off'}`;
+    card.setAttribute('data-cat', p.cat);
+    card.innerHTML = `
+      <div class="step-badge">STEP ${p.step}</div>
+      ${isOn ? '<div class="on-dot"></div>' : ''}
+      <div class="pedal-icon">${p.icon}</div>
+      <div class="pedal-info">
+        <div class="pedal-brand">${p.brand}</div>
+        <div class="pedal-name">${p.name}</div>
+        <span class="pedal-cat-label">${p.catLabel}</span>
+        <div class="pedal-note">${p.note}</div>
+      </div>
+    `;
+    chain.appendChild(card);
+  });
+
+  // Last cable + output
+  const lastPedalOn = onSteps.has(pedals[pedals.length - 1].step);
+  chain.appendChild(makeCable(lastPedalOn));
+
+  const output = document.createElement('div');
+  output.className = `endpoint ${lastPedalOn ? 'ep-on' : 'ep-off'}`;
+  output.innerHTML = '<span class="icon">🎧</span> OUTPUT / PA / REC';
+  chain.appendChild(output);
+</script>
+
+</body>
+</html>
