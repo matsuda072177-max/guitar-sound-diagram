@@ -303,6 +303,68 @@
 
     .pedal.off .pedal-note { color: #333350; }
 
+    /* ── Pedal photo ── */
+    .pedal-photo {
+      flex-shrink: 0;
+      width: 90px;
+      height: 90px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255,255,255,0.08);
+      cursor: zoom-in;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .pedal-photo:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+    }
+
+    .pedal-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pedal.off .pedal-photo {
+      opacity: 0.2;
+      filter: grayscale(1);
+    }
+
+    /* ── Lightbox ── */
+    .lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.88);
+      z-index: 1000;
+      align-items: center;
+      justify-content: center;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 90vw;
+      max-height: 88vh;
+      border-radius: 14px;
+      box-shadow: 0 20px 80px rgba(0,0,0,0.8);
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 20px;
+      right: 24px;
+      font-size: 2rem;
+      color: #888;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .lightbox-close:hover { color: #fff; }
+
     /* ── Legend / hint ── */
     .hint {
       display: flex;
@@ -363,6 +425,12 @@
 
 <div class="chain" id="chain"></div>
 
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <span class="lightbox-close" id="lightboxClose">✕</span>
+  <img id="lightboxImg" src="" alt="" />
+</div>
+
 <div class="hint">
   <div class="hint-item"><div class="hint-dot-on"></div>ON（使用）</div>
   <div class="hint-item"><div class="hint-dot-off"></div>OFF（未使用）</div>
@@ -394,7 +462,8 @@
       brand: "BOSS",
       name: "CP-1X Compressor",
       catLabel: "コンプレッサー",
-      note: "マルチバンドコンプ — 弾き心地とサスティンをコントロール"
+      note: "マルチバンドコンプ — 弾き心地とサスティンをコントロール",
+      photo: "images/step2-cp1x.png"
     },
     {
       step: 3,
@@ -430,7 +499,8 @@
       brand: "STRYMON",
       name: "IRIDIUM",
       catLabel: "アンプシュミレーター",
-      note: "アンプ・キャビネット・マイクシミュを1台に集約"
+      note: "アンプ・キャビネット・マイクシミュを1台に集約",
+      photo: "images/step6-iridium.png"
     },
     {
       step: 7,
@@ -490,6 +560,7 @@
         <span class="pedal-cat-label">${p.catLabel}</span>
         <div class="pedal-note">${p.note}</div>
       </div>
+      ${p.photo ? `<div class="pedal-photo" data-src="${p.photo}"><img src="${p.photo}" alt="${p.name} knob settings" /></div>` : ''}
     `;
     chain.appendChild(card);
   });
@@ -502,6 +573,24 @@
   output.className = `endpoint ${lastPedalOn ? 'ep-on' : 'ep-off'}`;
   output.innerHTML = '<span class="icon">🎧</span> OUTPUT / PA / REC';
   chain.appendChild(output);
+
+  // Lightbox
+  const lightbox   = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxClose = document.getElementById('lightboxClose');
+
+  document.querySelectorAll('.pedal-photo').forEach(el => {
+    el.addEventListener('click', (e) => {
+      e.stopPropagation();
+      lightboxImg.src = el.dataset.src;
+      lightbox.classList.add('open');
+    });
+  });
+
+  function closeLightbox() { lightbox.classList.remove('open'); }
+  lightbox.addEventListener('click', closeLightbox);
+  lightboxClose.addEventListener('click', closeLightbox);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
 </script>
 
 </body>
