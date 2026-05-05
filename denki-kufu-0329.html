@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>電気主任技術者向け図解 3つの工夫</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Sans JP', sans-serif; }
+
+    .header-bg {
+      background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+    }
+
+    /* ランクバッジ */
+    .rank-1 { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
+    .rank-2 { background: linear-gradient(135deg, #94a3b8 0%, #64748b 100%); }
+    .rank-3 { background: linear-gradient(135deg, #b45309 0%, #92400e 100%); }
+
+    .rank-card {
+      background: white;
+      border-radius: 1.25rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+
+    /* 課題→解決の矢印 */
+    .before-after {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* モックUI */
+    .mock-ui {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 0.75rem;
+      padding: 1rem;
+    }
+
+    .mock-btn-green {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: white;
+      padding: 0.75rem 1rem;
+      border-radius: 0.75rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-size: 1rem;
+    }
+
+    .mock-check-done {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.75rem;
+      background: #f0fdf4;
+      border-radius: 0.5rem;
+      font-size: 0.9rem;
+    }
+    .mock-check-undone {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 0.75rem;
+      background: #f8fafc;
+      border-radius: 0.5rem;
+      font-size: 0.9rem;
+    }
+
+    .mock-danger {
+      background: linear-gradient(135deg, #fff1f2, #ffe4e6);
+      border-left: 4px solid #ef4444;
+      border-radius: 0.5rem;
+      padding: 0.75rem;
+      font-size: 0.85rem;
+    }
+    .mock-warning-step {
+      background: #fff7ed;
+      border-left: 4px solid #f97316;
+      border-radius: 0.5rem;
+      padding: 0.75rem;
+      font-size: 0.85rem;
+    }
+
+    .effect-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      color: #15803d;
+      padding: 0.3rem 0.75rem;
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: 0.875rem;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+  <!-- ヘッダー -->
+  <header class="header-bg text-white py-8 px-4 shadow-lg">
+    <div class="max-w-2xl mx-auto">
+      <div class="flex items-center gap-2 mb-3 opacity-80">
+        <i data-lucide="lightbulb" class="w-5 h-5 text-yellow-300"></i>
+        <span class="text-sm font-medium">図解デザインの工夫</span>
+      </div>
+      <h1 class="text-2xl md:text-3xl font-black leading-tight">電気主任技術者向け図解<br>3つの工夫</h1>
+      <p class="mt-3 text-base opacity-80 leading-relaxed">「文章が苦手な現場技術者でも、迷わず動ける」ための設計。</p>
+    </div>
+  </header>
+
+  <main class="max-w-2xl mx-auto px-4 py-6 space-y-5">
+
+    <!-- 背景 -->
+    <div class="bg-white rounded-xl shadow-sm p-4">
+      <div class="flex items-center gap-2 mb-3">
+        <i data-lucide="users" class="w-5 h-5 text-blue-500"></i>
+        <span class="font-black text-gray-800">この図解の対象者</span>
+      </div>
+      <div class="space-y-2 text-base text-gray-700">
+        <div class="flex items-start gap-2">
+          <i data-lucide="check" class="w-4 h-4 text-blue-500 flex-shrink-0 mt-1"></i>
+          <span>電気の技術知識は十分ある電気主任技術者</span>
+        </div>
+        <div class="flex items-start gap-2">
+          <i data-lucide="check" class="w-4 h-4 text-blue-500 flex-shrink-0 mt-1"></i>
+          <span>しかし、300文字以上のメールは読まない人もいる</span>
+        </div>
+        <div class="flex items-start gap-2">
+          <i data-lucide="check" class="w-4 h-4 text-blue-500 flex-shrink-0 mt-1"></i>
+          <span>現場でスマホを見ながら作業する</span>
+        </div>
+      </div>
+      <div class="mt-3 bg-blue-50 rounded-lg p-3 text-sm text-blue-800 font-bold">
+        → 「読まなくても動ける」ではなく、「見るだけで動ける」図解を目指した
+      </div>
+    </div>
+
+    <!-- 3位 -->
+    <div class="rank-card">
+      <div class="rank-3 px-5 py-4 flex items-center gap-3">
+        <div class="text-4xl font-black text-white leading-none">3<span class="text-2xl">位</span></div>
+        <div>
+          <div class="text-white font-black text-xl leading-tight">赤の戦略的な使い方</div>
+          <div class="text-amber-200 text-sm mt-0.5">「赤い部分だけ読めば危険を回避できる」</div>
+        </div>
+        <i data-lucide="award" class="w-8 h-8 text-amber-200 ml-auto flex-shrink-0"></i>
+      </div>
+      <div class="p-5 space-y-4">
+
+        <div class="before-after">
+          <div class="bg-red-50 rounded-xl p-3 text-center border border-red-200">
+            <div class="text-xs font-bold text-red-500 mb-1">課題</div>
+            <div class="text-sm text-gray-700 leading-snug">重要な注意事項が文章の中に埋まっていて、読み飛ばされやすい。</div>
+          </div>
+          <i data-lucide="arrow-right" class="w-6 h-6 text-gray-400 flex-shrink-0"></i>
+          <div class="bg-green-50 rounded-xl p-3 text-center border border-green-200">
+            <div class="text-xs font-bold text-green-600 mb-1">解決策</div>
+            <div class="text-sm text-gray-700 leading-snug">「赤＝必ず読む箇所」というルールを一貫させ、目に止まる設計に。</div>
+          </div>
+        </div>
+
+        <!-- 赤の使い分けUI -->
+        <div class="mock-ui space-y-3">
+          <div class="text-xs font-bold text-gray-400 mb-1">赤の使い分け（2種類）</div>
+          <div>
+            <div class="text-xs font-bold text-gray-500 mb-1">① 危険な作業の注意事項</div>
+            <div class="mock-danger">
+              <div class="flex items-center gap-2">
+                <i data-lucide="octagon-alert" class="w-4 h-4 text-red-500 flex-shrink-0"></i>
+                <span class="font-bold text-red-700">活線箇所に近づかないよう注意</span>
+              </div>
+            </div>
+          </div>
+          <div>
+            <div class="text-xs font-bold text-gray-500 mb-1">② スムーズにできなかった時の確認事項</div>
+            <div class="mock-warning-step">
+              <div class="font-bold text-red-600 text-sm mb-1">消灯の場合の確認順序:</div>
+              <ol class="text-xs text-gray-700 list-decimal list-inside space-y-0.5">
+                <li>電源プラグが確実に挿さっているか</li>
+                <li>コンセント側に電圧があるか</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <span class="effect-tag"><i data-lucide="check-circle" class="w-4 h-4"></i>危険な箇所を見落とさない</span>
+          <span class="effect-tag"><i data-lucide="check-circle" class="w-4 h-4"></i>困ったときの行動が明確</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2位 -->
+    <div class="rank-card">
+      <div class="rank-2 px-5 py-4 flex items-center gap-3">
+        <div class="text-4xl font-black text-white leading-none">2<span class="text-2xl">位</span></div>
+        <div>
+          <div class="text-white font-black text-xl leading-tight">タップできる完了チェックリスト</div>
+          <div class="text-slate-200 text-sm mt-0.5">抜け漏れをスマホ1台で防ぐ</div>
+        </div>
+        <i data-lucide="medal" class="w-8 h-8 text-slate-200 ml-auto flex-shrink-0"></i>
+      </div>
+      <div class="p-5 space-y-4">
+
+        <div class="before-after">
+          <div class="bg-red-50 rounded-xl p-3 text-center border border-red-200">
+            <div class="text-xs font-bold text-red-500 mb-1">課題</div>
+            <div class="text-sm text-gray-700 leading-snug">紙のチェックシートや頭の中で管理。現場では紙を持ち歩くのが手間。</div>
+          </div>
+          <i data-lucide="arrow-right" class="w-6 h-6 text-gray-400 flex-shrink-0"></i>
+          <div class="bg-green-50 rounded-xl p-3 text-center border border-green-200">
+            <div class="text-xs font-bold text-green-600 mb-1">解決策</div>
+            <div class="text-sm text-gray-700 leading-snug">スマホ画面をタップするとチェックが入り、残り作業が一目でわかる。</div>
+          </div>
+        </div>
+
+        <!-- モックUI -->
+        <div class="mock-ui">
+          <div class="text-xs font-bold text-gray-400 mb-2">チェックリスト（イメージ）</div>
+          <div class="space-y-2">
+            <div class="mock-check-done">
+              <i data-lucide="check-square" class="w-5 h-5 text-green-500 flex-shrink-0"></i>
+              <span class="text-gray-400 line-through">装置をマグネットで盤内に貼り付けた</span>
+            </div>
+            <div class="mock-check-done">
+              <i data-lucide="check-square" class="w-5 h-5 text-green-500 flex-shrink-0"></i>
+              <span class="text-gray-400 line-through">電源LEDが点灯した</span>
+            </div>
+            <div class="mock-check-undone">
+              <i data-lucide="square" class="w-5 h-5 text-gray-400 flex-shrink-0"></i>
+              <span class="text-gray-700 font-bold">テストボタンを押した</span>
+            </div>
+            <div class="mock-check-undone">
+              <i data-lucide="square" class="w-5 h-5 text-gray-400 flex-shrink-0"></i>
+              <span class="text-gray-700">完了を担当者に報告した</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <span class="effect-tag"><i data-lucide="check-circle" class="w-4 h-4"></i>作業の抜け漏れがなくなる</span>
+          <span class="effect-tag"><i data-lucide="check-circle" class="w-4 h-4"></i>スマホ1台で現場が完結</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1位 -->
+    <div class="rank-card">
+      <div class="rank-1 px-5 py-4 flex items-center gap-3">
+        <div class="text-4xl font-black text-white leading-none">1<span class="text-2xl">位</span></div>
+        <div>
+          <div class="text-white font-black text-xl leading-tight">完了メールをワンタップで作成</div>
+          <div class="text-yellow-100 text-sm mt-0.5">報告漏れをゼロにする仕組み</div>
+        </div>
+        <i data-lucide="trophy" class="w-8 h-8 text-yellow-200 ml-auto flex-shrink-0"></i>
+      </div>
+      <div class="p-5 space-y-4">
+
+        <!-- 課題→解決 -->
+        <div class="before-after">
+          <div class="bg-red-50 rounded-xl p-3 text-center border border-red-200">
+            <div class="text-xs font-bold text-red-500 mb-1">課題</div>
+            <div class="text-sm text-gray-700 leading-snug">作業完了後、メールを一から自分で書く。書き方がわからず報告が遅れる・漏れる。</div>
+          </div>
+          <i data-lucide="arrow-right" class="w-6 h-6 text-gray-400 flex-shrink-0"></i>
+          <div class="bg-green-50 rounded-xl p-3 text-center border border-green-200">
+            <div class="text-xs font-bold text-green-600 mb-1">解決策</div>
+            <div class="text-sm text-gray-700 leading-snug">ボタン1つでメールアプリが開き、件名・本文が自動入力された状態で起動。</div>
+          </div>
+        </div>
+
+        <!-- モックUI -->
+        <div class="mock-ui">
+          <div class="text-xs font-bold text-gray-400 mb-2">実際のボタン（イメージ）</div>
+          <div class="mock-btn-green">
+            <i data-lucide="send" class="w-5 h-5"></i>
+            完了メールを送る
+          </div>
+          <div class="mt-3 bg-white border border-gray-200 rounded-lg p-3 text-xs text-gray-600 space-y-1">
+            <div><span class="font-bold text-gray-800">件名:</span> 絶縁監視装置 設置完了報告</div>
+            <div><span class="font-bold text-gray-800">本文:</span> 以下の通り、設置が完了しました。</div>
+            <div class="pl-2 text-gray-500">現場名：＿＿＿<br>設置日時：＿＿＿<br>テストメール受信：確認済み</div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <span class="effect-tag"><i data-lucide="check-circle" class="w-4 h-4"></i>報告漏れがなくなる</span>
+          <span class="effect-tag"><i data-lucide="check-circle" class="w-4 h-4"></i>技術者の負担が減る</span>
+          <span class="effect-tag"><i data-lucide="check-circle" class="w-4 h-4"></i>書き方を覚えなくていい</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- まとめ -->
+    <div class="bg-gradient-to-br from-blue-900 to-blue-700 rounded-xl p-5 text-white">
+      <div class="flex items-center gap-2 mb-3">
+        <i data-lucide="star" class="w-5 h-5 text-yellow-300"></i>
+        <span class="font-black text-lg">3つの工夫に共通すること</span>
+      </div>
+      <p class="text-base leading-relaxed text-blue-100">
+        すべての工夫は<span class="font-black text-white">「読まなくても動ける」</span>ではなく、
+        <span class="font-black text-white">「見るだけで次の行動がわかる」</span>ための設計です。<br><br>
+        技術者が現場でスマホを1回見るだけで、迷わず・抜け漏れなく・報告まで完結できることを目指しました。
+      </p>
+    </div>
+
+  </main>
+
+  <script>lucide.createIcons();</script>
+</body>
+</html>

@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>絶縁監視装置 設置手順</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Sans JP', sans-serif; }
+
+    .header-bg {
+      background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+    }
+
+    .todo-box {
+      background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+      border-radius: 1.25rem;
+      padding: 1.75rem;
+      box-shadow: 0 8px 24px rgba(249, 115, 22, 0.3);
+    }
+
+    .step-card {
+      background: white;
+      border-radius: 1rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      padding: 1.5rem;
+    }
+
+    .step-number {
+      width: 3rem;
+      height: 3rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 900;
+      flex-shrink: 0;
+      color: white;
+    }
+
+    .warning-box {
+      background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+      border-left: 5px solid #f97316;
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+    }
+
+    .note-box {
+      background: #f0f9ff;
+      border-left: 4px solid #38bdf8;
+      border-radius: 0.5rem;
+      padding: 1rem;
+      margin-top: 0.75rem;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      background: #f8fafc;
+      border-radius: 0.5rem;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+    }
+
+    .led-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.75rem;
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.875rem 1rem;
+      background: #f8fafc;
+      border-radius: 0.5rem;
+      font-size: 1.125rem;
+      cursor: pointer;
+      transition: background 0.15s;
+      user-select: none;
+    }
+    .checklist-item:hover { background: #f0f9ff; }
+    .checklist-item.checked { background: #f0fdf4; }
+    .checklist-item.checked span {
+      text-decoration: line-through;
+      color: #86efac;
+    }
+
+  </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+  <!-- ヘッダー -->
+  <header class="header-bg text-white pt-6 pb-5 px-4 shadow-lg">
+    <div class="max-w-2xl mx-auto">
+      <div class="flex items-center gap-3 mb-3">
+        <i data-lucide="cpu" class="w-8 h-8 text-yellow-300"></i>
+        <span class="text-sm font-medium opacity-80">作業手順</span>
+      </div>
+      <h1 class="text-2xl md:text-3xl font-black leading-tight">絶縁監視装置 設置手順</h1>
+    </div>
+  </header>
+
+  <main class="max-w-2xl mx-auto px-4 py-6 space-y-4">
+
+    <!-- やって欲しいこと -->
+    <div class="todo-box">
+      <div class="flex items-center gap-2 mb-3">
+        <i data-lucide="megaphone" class="w-6 h-6 text-orange-200"></i>
+        <span class="font-black text-base text-orange-200 tracking-wide">やって欲しいこと</span>
+      </div>
+      <p class="text-white text-2xl font-black leading-snug" style="word-break: keep-all; overflow-wrap: anywhere;">担当現場に装置を設置して、テストボタンを押し、メール受信を確認後報告する。</p>
+    </div>
+
+    <!-- 手順 -->
+    <div class="bg-white rounded-xl shadow-sm p-4">
+      <div class="flex items-center gap-2 mb-4">
+        <i data-lucide="list-ordered" class="w-5 h-5 text-blue-600"></i>
+        <h2 class="text-xl font-black text-gray-800">設置の手順</h2>
+      </div>
+      <div class="space-y-3">
+
+        <!-- Step 1 -->
+        <div class="step-card">
+          <div class="flex items-start gap-4">
+            <div class="step-number bg-blue-600">1</div>
+            <div class="flex-1 pt-1">
+              <div class="font-black text-xl text-gray-900 leading-tight">装置を盤内にマグネットで貼り付ける</div>
+              <div class="text-gray-600 mt-2 text-base">停電不要。そのまま盤内の任意の場所に貼り付ける。</div>
+              <div class="note-box">
+                <span class="font-bold text-sky-700">ポイント:</span> 配線の取り回しに余裕を持てる位置に貼り付ける
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-center py-1">
+          <i data-lucide="arrow-down" class="w-8 h-8 text-blue-300"></i>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-card">
+          <div class="flex items-start gap-4">
+            <div class="step-number bg-blue-600">2</div>
+            <div class="flex-1 pt-1">
+              <div class="font-black text-xl text-gray-900 leading-tight">配線を接続する</div>
+              <div class="text-gray-600 mt-2 text-base">以下の順番で接続する。</div>
+              <div class="mt-3 space-y-2">
+                <div class="bg-blue-50 rounded-lg px-3 py-2">
+                  <div class="flex items-center gap-3">
+                    <div class="w-6 h-6 bg-blue-600 text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">①</div>
+                    <span class="text-base font-bold text-gray-800">ZCT（零相変流器）を接続する</span>
+                  </div>
+                  <div class="flex items-center gap-2 mt-2 ml-9">
+                    <i data-lucide="triangle-alert" class="w-4 h-4 text-orange-500 flex-shrink-0"></i>
+                    <span class="text-sm font-bold text-orange-700">活線箇所に近づかないよう注意</span>
+                  </div>
+                </div>
+                <div class="flex justify-center">
+                  <i data-lucide="arrow-down" class="w-5 h-5 text-gray-300"></i>
+                </div>
+                <div class="flex items-center gap-3 bg-blue-50 rounded-lg px-3 py-2">
+                  <div class="w-6 h-6 bg-blue-600 text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">②</div>
+                  <span class="text-base font-bold text-gray-800">制御電源（AC100V）プラグを挿す</span>
+                </div>
+                <div class="flex justify-center">
+                  <i data-lucide="arrow-down" class="w-5 h-5 text-gray-300"></i>
+                </div>
+                <div class="flex items-center gap-3 bg-blue-50 rounded-lg px-3 py-2">
+                  <div class="w-6 h-6 bg-blue-600 text-white rounded-full flex items-center justify-center text-sm font-bold flex-shrink-0">③</div>
+                  <span class="text-base font-bold text-gray-800">LTEアンテナを接続する</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-center py-1">
+          <i data-lucide="arrow-down" class="w-8 h-8 text-blue-300"></i>
+        </div>
+
+        <!-- Step 3 (LED確認) -->
+        <div id="step3" class="step-card border-2 border-yellow-300">
+          <div class="flex items-start gap-4">
+            <div class="step-number bg-yellow-500">3</div>
+            <div class="flex-1 pt-1">
+              <div class="font-black text-xl text-gray-900 leading-tight">電源LEDの点灯を確認する</div>
+              <div class="text-gray-600 mt-2 text-base">電源プラグを挿した後、装置前面の電源LEDを確認する。</div>
+              <div class="grid grid-cols-2 gap-3 mt-4">
+                <div class="bg-green-50 border-2 border-green-400 rounded-xl p-3 text-center">
+                  <i data-lucide="circle-dot" class="w-8 h-8 text-green-500 mx-auto mb-2"></i>
+                  <div class="font-black text-green-700 text-base">電源LED 点灯</div>
+                  <div class="text-sm text-gray-600 mt-1">正常 → ステップ4へ</div>
+                </div>
+                <div class="bg-red-50 border-2 border-red-400 rounded-xl p-3 text-center">
+                  <i data-lucide="circle" class="w-8 h-8 text-red-300 mx-auto mb-2"></i>
+                  <div class="font-black text-red-700 text-base">電源LED 消灯</div>
+                  <div class="text-sm text-gray-600 mt-1">異常 → 下記を確認</div>
+                </div>
+              </div>
+              <div class="note-box mt-3">
+                <span class="font-bold text-red-600">消灯の場合:</span>
+                <ol class="mt-2 space-y-1 text-gray-700 text-sm list-decimal list-inside">
+                  <li>電源プラグが確実に挿さっているか確認する</li>
+                  <li>コンセント側に電圧があるか確認する</li>
+                  <li>解決しない場合は担当者に連絡する（↓下記参照）</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-center py-1">
+          <i data-lucide="arrow-down" class="w-8 h-8 text-blue-300"></i>
+        </div>
+
+        <!-- Step 4 -->
+        <div id="step4" class="step-card border-2 border-yellow-300">
+          <div class="flex items-start gap-4">
+            <div class="step-number bg-yellow-500">4</div>
+            <div class="flex-1 pt-1">
+              <div class="font-black text-xl text-gray-900 leading-tight">テストボタンを押してメール受信を確認する</div>
+              <div class="text-gray-600 mt-2 text-base">本体のテストボタンを押して、テスト通信を送信する。</div>
+              <div class="grid grid-cols-2 gap-3 mt-4">
+                <div class="bg-green-50 border-2 border-green-400 rounded-xl p-3 text-center">
+                  <i data-lucide="mail-check" class="w-8 h-8 text-green-500 mx-auto mb-2"></i>
+                  <div class="font-black text-green-700 text-base">メール届いた</div>
+                  <div class="text-sm text-gray-600 mt-1">正常 → ステップ5へ</div>
+                </div>
+                <div class="bg-red-50 border-2 border-red-400 rounded-xl p-3 text-center">
+                  <i data-lucide="mail-x" class="w-8 h-8 text-red-500 mx-auto mb-2"></i>
+                  <div class="font-black text-red-700 text-base">メール届かない</div>
+                  <div class="text-sm text-gray-600 mt-1">異常 → 下記を確認</div>
+                </div>
+              </div>
+              <div class="note-box mt-3">
+                <span class="font-bold text-sky-700">メール確認先:</span> 事前に設定されているメールアドレスを確認する
+              </div>
+              <div class="note-box mt-2">
+                <span class="font-bold text-red-600">メールが届かない場合:</span>
+                <ol class="mt-2 space-y-1 text-gray-700 text-sm list-decimal list-inside">
+                  <li>電源LEDが点滅しているか確認する（通信中の表示）</li>
+                  <li>LTEアンテナの接続を再確認する</li>
+                  <li>解決しない場合は担当者に連絡する（↓下記参照）</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex justify-center py-1">
+          <i data-lucide="arrow-down" class="w-8 h-8 text-blue-300"></i>
+        </div>
+
+        <!-- Step 5 -->
+        <div id="step5" class="step-card border-2 border-green-400">
+          <div class="flex items-start gap-4">
+            <div class="step-number bg-green-500">5</div>
+            <div class="flex-1 pt-1">
+              <div class="font-black text-xl text-gray-900 leading-tight">完了を担当者に報告する</div>
+              <div class="text-gray-600 mt-2 text-base">下のボタンをタップすると、完了報告メールが作成されます。</div>
+              <div class="note-box">
+                <span class="font-bold text-sky-700">メールに含まれる内容:</span> 現場名・設置日時・テストメール受信の確認
+              </div>
+              <a href="mailto:担当者のメールアドレス?subject=%E7%B5%B6%E7%B8%81%E7%9B%A3%E8%A6%96%E8%A3%85%E7%BD%AE%20%E8%A8%AD%E7%BD%AE%E5%AE%8C%E4%BA%86%E5%A0%B1%E5%91%8A&body=%E3%81%8A%E7%96%B2%E3%82%8C%E6%A7%98%E3%81%A7%E3%81%99%E3%80%82%0A%0A%E4%BB%A5%E4%B8%8B%E3%81%AE%E9%80%9A%E3%82%8A%E3%80%81%E8%A8%AD%E7%BD%AE%E3%81%8C%E5%AE%8C%E4%BA%86%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F%E3%81%AE%E3%81%A7%E3%81%94%E5%A0%B1%E5%91%8A%E3%81%97%E3%81%BE%E3%81%99%E3%80%82%0A%0A%E7%8F%BE%E5%A0%B4%E5%90%8D%EF%BC%9A%0A%E8%A8%AD%E7%BD%AE%E6%97%A5%E6%99%82%EF%BC%9A%0A%E3%83%86%E3%82%B9%E3%83%88%E3%83%A1%E3%83%BC%E3%83%AB%E5%8F%97%E4%BF%A1%EF%BC%9A%E7%A2%BA%E8%AA%8D%E6%B8%88%E3%81%BF%0A%0A%E3%82%88%E3%82%8D%E3%81%97%E3%81%8F%E3%81%8A%E9%A1%98%E3%81%84%E3%81%84%E3%81%9F%E3%81%97%E3%81%BE%E3%81%99%E3%80%82"
+                 class="mt-4 flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 active:bg-green-700 text-white font-black text-lg py-4 px-6 rounded-xl w-full transition-colors">
+                <i data-lucide="send" class="w-6 h-6"></i>
+                <span>完了メールを送る</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- LED状態の見方（参考） -->
+    <div class="bg-white rounded-xl shadow-sm p-4">
+      <div class="flex items-center gap-2 mb-4">
+        <i data-lucide="info" class="w-5 h-5 text-blue-500"></i>
+        <h2 class="text-lg font-black text-gray-800">LED状態の見方（参考）</h2>
+      </div>
+      <div class="space-y-3">
+        <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
+          <div class="w-4 h-4 rounded-full bg-green-400 flex-shrink-0 shadow-sm"></div>
+          <div>
+            <span class="font-black text-gray-800">電源LED 点灯</span>
+            <span class="text-gray-500 ml-2 text-sm">→ 電源OK・通常状態</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-xl">
+          <div class="w-4 h-4 rounded-full bg-green-400 flex-shrink-0 shadow-sm animate-pulse"></div>
+          <div>
+            <span class="font-black text-gray-800">電源LED 点滅</span>
+            <span class="text-gray-500 ml-2 text-sm">→ 通信中</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-3 p-3 bg-red-50 rounded-xl">
+          <div class="w-4 h-4 rounded-full bg-red-400 flex-shrink-0 shadow-sm animate-pulse"></div>
+          <div>
+            <span class="font-black text-gray-800">各CH の LED 点滅</span>
+            <span class="text-gray-500 ml-2 text-sm">→ そのCHで漏電を検知中（警報状態）</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 完了チェック -->
+    <div class="bg-white rounded-xl shadow-sm p-4">
+      <div class="flex items-center gap-2 mb-4">
+        <i data-lucide="check-square" class="w-5 h-5 text-green-600"></i>
+        <h2 class="text-xl font-black text-gray-800">完了チェック</h2>
+        <span class="text-sm text-gray-400 ml-auto">タップでチェック</span>
+      </div>
+      <div class="space-y-2">
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <i data-lucide="square" class="w-6 h-6 text-gray-400 flex-shrink-0 check-icon"></i>
+          <span>装置をマグネットで盤内に貼り付けた</span>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <i data-lucide="square" class="w-6 h-6 text-gray-400 flex-shrink-0 check-icon"></i>
+          <span>ZCTを取り付けた</span>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <i data-lucide="square" class="w-6 h-6 text-gray-400 flex-shrink-0 check-icon"></i>
+          <span>電源プラグを挿して、電源LEDが点灯した</span>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <i data-lucide="square" class="w-6 h-6 text-gray-400 flex-shrink-0 check-icon"></i>
+          <span>テストボタンを押した</span>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <i data-lucide="square" class="w-6 h-6 text-gray-400 flex-shrink-0 check-icon"></i>
+          <span>テストメールが届いたことを確認した</span>
+        </div>
+        <div class="checklist-item" onclick="toggleCheck(this)">
+          <i data-lucide="square" class="w-6 h-6 text-gray-400 flex-shrink-0 check-icon"></i>
+          <span>完了を担当者に報告した</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 連絡先 -->
+    <div class="bg-white rounded-xl shadow-sm p-4">
+      <div class="flex items-center gap-2 mb-3">
+        <i data-lucide="phone" class="w-5 h-5 text-blue-600"></i>
+        <h2 class="text-lg font-black text-gray-800">わからない時は</h2>
+      </div>
+      <div class="space-y-3">
+        <a href="tel:000-0000-0000" class="flex items-center gap-3 bg-blue-50 border border-blue-200 rounded-xl px-4 py-3 hover:bg-blue-100 transition-colors">
+          <i data-lucide="phone-call" class="w-6 h-6 text-blue-600 flex-shrink-0"></i>
+          <div>
+            <div class="font-black text-blue-800 text-base">担当者に電話する</div>
+            <div class="text-blue-600 text-lg font-bold tracking-wide">000-0000-0000</div>
+          </div>
+        </a>
+        <p class="text-gray-500 text-sm px-1">作業中に迷ったら、無理に進めずに連絡してください。</p>
+      </div>
+    </div>
+
+  </main>
+
+  <script>
+    lucide.createIcons();
+
+    function toggleCheck(el) {
+      el.classList.toggle('checked');
+      const icon = el.querySelector('.check-icon');
+      if (el.classList.contains('checked')) {
+        icon.setAttribute('data-lucide', 'check-square');
+        icon.classList.remove('text-gray-400');
+        icon.classList.add('text-green-500');
+      } else {
+        icon.setAttribute('data-lucide', 'square');
+        icon.classList.remove('text-green-500');
+        icon.classList.add('text-gray-400');
+      }
+      lucide.createIcons();
+    }
+  </script>
+</body>
+</html>

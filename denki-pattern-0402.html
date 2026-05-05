@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>スキルに追加した3つのパターン</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Sans JP', sans-serif; }
+
+    .header-bg {
+      background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+    }
+
+    .rank-1 { background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); }
+    .rank-2 { background: linear-gradient(135deg, #94a3b8 0%, #64748b 100%); }
+    .rank-3 { background: linear-gradient(135deg, #b45309 0%, #92400e 100%); }
+
+    .rank-card {
+      background: white;
+      border-radius: 1.25rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+
+    .before-after {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    /* デモ: インタラクティブチェックリスト */
+    .demo-checklist-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.75rem 1rem;
+      background: #f8fafc;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.15s;
+      user-select: none;
+    }
+    .demo-checklist-item:hover { background: #f0f9ff; }
+    .demo-checklist-item.checked { background: #f0fdf4; }
+    .demo-checklist-item.checked span {
+      text-decoration: line-through;
+      color: #86efac;
+    }
+
+    .mock-ui {
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 0.75rem;
+      padding: 1rem;
+    }
+
+    .effect-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #f0fdf4;
+      border: 1.5px solid #86efac;
+      color: #15803d;
+      padding: 0.3rem 0.75rem;
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: 0.875rem;
+    }
+
+    .pattern-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #eff6ff;
+      border: 1.5px solid #bfdbfe;
+      color: #1d4ed8;
+      padding: 0.2rem 0.6rem;
+      border-radius: 9999px;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+  </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+
+  <!-- ヘッダー -->
+  <header class="header-bg text-white py-8 px-4 shadow-lg">
+    <div class="max-w-2xl mx-auto">
+      <div class="flex items-center gap-2 mb-3 opacity-80">
+        <i data-lucide="sparkles" class="w-5 h-5 text-yellow-300"></i>
+        <span class="text-sm font-medium">スキルの育て方</span>
+      </div>
+      <h1 class="text-2xl md:text-3xl font-black leading-tight">スキルに追加した<br>3つのパターン</h1>
+      <p class="mt-3 text-base opacity-80 leading-relaxed">実際に図解を作って気づいた「次から最初から入れたいもの」を記録した。</p>
+    </div>
+  </header>
+
+  <main class="max-w-2xl mx-auto px-4 py-6 space-y-5">
+
+    <!-- きっかけ -->
+    <div class="bg-white rounded-xl shadow-sm p-4">
+      <div class="flex items-center gap-2 mb-3">
+        <i data-lucide="git-branch" class="w-5 h-5 text-blue-500"></i>
+        <span class="font-black text-gray-800">どうやって見つけたか</span>
+      </div>
+      <div class="mb-3 bg-gray-50 border border-gray-200 rounded-lg p-3 text-sm text-gray-700">
+        <span class="font-black text-gray-900">スキルとは</span>：「どんな図解を・どう作るか」をAIに覚えさせたファイル。一度書けば、次から同じ品質で出力できる。
+      </div>
+      <p class="text-base text-gray-700 leading-relaxed">
+        絶縁監視装置の設置手順を図解したとき、スキルのテンプレートにはなかったが自然と使っていたパターンが3つあった。次回また一から書かせるのは無駄なので、スキルに書き足した。
+      </p>
+      <div class="mt-3 bg-blue-50 rounded-lg p-3 text-sm text-blue-800 font-bold flex items-center gap-2">
+        <i data-lucide="lightbulb" class="w-4 h-4 flex-shrink-0"></i>
+        「スキルを育てる」＝使う → 気づく → 書き足す、のくり返し
+      </div>
+    </div>
+
+    <!-- 3位 -->
+    <div class="rank-card">
+      <div class="rank-3 px-5 py-4 flex items-center gap-3">
+        <div class="text-4xl font-black text-white leading-none">3<span class="text-2xl">位</span></div>
+        <div>
+          <div class="text-white font-black text-xl leading-tight">タップで発信できる連絡先</div>
+          <div class="text-amber-200 text-sm mt-0.5"><code class="bg-black/20 px-1 rounded">tel:</code> リンクを使う</div>
+        </div>
+        <i data-lucide="award" class="w-8 h-8 text-amber-200 ml-auto flex-shrink-0"></i>
+      </div>
+      <div class="p-5 space-y-4">
+
+        <div class="before-after">
+          <div class="bg-red-50 rounded-xl p-3 text-center border border-red-200">
+            <div class="text-xs font-bold text-red-500 mb-1">追加前</div>
+            <div class="text-sm text-gray-700 leading-snug">テキストで番号を書くだけ。コピーして電話アプリに貼り付ける手間がある。</div>
+          </div>
+          <i data-lucide="arrow-right" class="w-6 h-6 text-gray-400 flex-shrink-0"></i>
+          <div class="bg-green-50 rounded-xl p-3 text-center border border-green-200">
+            <div class="text-xs font-bold text-green-600 mb-1">追加後</div>
+            <div class="text-sm text-gray-700 leading-snug">番号をタップするだけで発信。現場で手が塞がっていても使いやすい。</div>
+          </div>
+        </div>
+
+        <!-- デモ -->
+        <div class="mock-ui">
+          <div class="text-xs font-bold text-gray-400 mb-2">実際に押せます</div>
+          <a href="tel:090-0000-0000"
+             class="flex items-center gap-3 bg-blue-50 border border-blue-200 rounded-xl px-4 py-3 hover:bg-blue-100 active:bg-blue-200 transition-colors">
+            <i data-lucide="phone-call" class="w-6 h-6 text-blue-600 flex-shrink-0"></i>
+            <div>
+              <div class="font-black text-blue-800 text-base">担当者（松田）</div>
+              <div class="text-blue-600 text-lg font-bold tracking-wide">090-0000-0000</div>
+            </div>
+          </a>
+          <p class="text-xs text-gray-400 mt-2 px-1">↑ スマホからタップすると発信します</p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <span class="effect-tag"><i data-lucide="check-circle" class="w-4 h-4"></i>手間ゼロで発信できる</span>
+          <span class="effect-tag"><i data-lucide="check-circle" class="w-4 h-4"></i>現場でも使いやすい</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2位 -->
+    <div class="rank-card">
+      <div class="rank-2 px-5 py-4 flex items-center gap-3">
+        <div class="text-4xl font-black text-white leading-none">2<span class="text-2xl">位</span></div>
+        <div>
+          <div class="text-white font-black text-xl leading-tight">タップで切り替わるチェックリスト</div>
+          <div class="text-slate-200 text-sm mt-0.5">JavaScript でインタラクティブに</div>
+        </div>
+        <i data-lucide="medal" class="w-8 h-8 text-slate-200 ml-auto flex-shrink-0"></i>
+      </div>
+      <div class="p-5 space-y-4">
+
+        <div class="before-after">
+          <div class="bg-red-50 rounded-xl p-3 text-center border border-red-200">
+            <div class="text-xs font-bold text-red-500 mb-1">追加前</div>
+            <div class="text-sm text-gray-700 leading-snug">チェックボックスが静的。見た目だけで、タップしても何も変わらない。</div>
+          </div>
+          <i data-lucide="arrow-right" class="w-6 h-6 text-gray-400 flex-shrink-0"></i>
+          <div class="bg-green-50 rounded-xl p-3 text-center border border-green-200">
+            <div class="text-xs font-bold text-green-600 mb-1">追加後</div>
+            <div class="text-sm text-gray-700 leading-snug">タップするとチェックが入り、文字が打ち消し線になる。残り作業が一目でわかる。</div>
+          </div>
+        </div>
+
+        <!-- デモ: 実際に動くチェックリスト -->
+        <div class="mock-ui">
+          <div class="text-xs font-bold text-gray-400 mb-2">実際にタップできます</div>
+          <div class="space-y-2">
+            <div class="demo-checklist-item" onclick="toggleDemoCheck(this)">
+              <i data-lucide="square" class="w-5 h-5 text-gray-400 flex-shrink-0 demo-check-icon"></i>
+              <span>装置をマグネットで盤内に貼り付けた</span>
+            </div>
+            <div class="demo-checklist-item" onclick="toggleDemoCheck(this)">
+              <i data-lucide="square" class="w-5 h-5 text-gray-400 flex-shrink-0 demo-check-icon"></i>
+              <span>電源LEDが点灯した</span>
+            </div>
+            <div class="demo-checklist-item" onclick="toggleDemoCheck(this)">
+              <i data-lucide="square" class="w-5 h-5 text-gray-400 flex-shrink-0 demo-check-icon"></i>
+              <span>テストメールを受信した</span>
+            </div>
+            <div class="demo-checklist-item" onclick="toggleDemoCheck(this)">
+              <i data-lucide="square" class="w-5 h-5 text-gray-400 flex-shrink-0 demo-check-icon"></i>
+              <span>完了を担当者に報告した</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <span class="effect-tag"><i data-lucide="check-circle" class="w-4 h-4"></i>作業の抜け漏れがなくなる</span>
+          <span class="effect-tag"><i data-lucide="check-circle" class="w-4 h-4"></i>残り作業が一目でわかる</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 1位 -->
+    <div class="rank-card">
+      <div class="rank-1 px-5 py-4 flex items-center gap-3">
+        <div class="text-4xl font-black text-white leading-none">1<span class="text-2xl">位</span></div>
+        <div>
+          <div class="text-white font-black text-xl leading-tight">ワンタップで完了メールを送る</div>
+          <div class="text-yellow-100 text-sm mt-0.5"><code class="bg-black/20 px-1 rounded">mailto:</code> に件名・本文を仕込む</div>
+        </div>
+        <i data-lucide="trophy" class="w-8 h-8 text-yellow-200 ml-auto flex-shrink-0"></i>
+      </div>
+      <div class="p-5 space-y-4">
+
+        <div class="before-after">
+          <div class="bg-red-50 rounded-xl p-3 text-center border border-red-200">
+            <div class="text-xs font-bold text-red-500 mb-1">追加前</div>
+            <div class="text-sm text-gray-700 leading-snug">作業後に自分でメールを書く。書き方がわからず、報告が後回しになる。</div>
+          </div>
+          <i data-lucide="arrow-right" class="w-6 h-6 text-gray-400 flex-shrink-0"></i>
+          <div class="bg-green-50 rounded-xl p-3 text-center border border-green-200">
+            <div class="text-xs font-bold text-green-600 mb-1">追加後</div>
+            <div class="text-sm text-gray-700 leading-snug">ボタンを押すだけで、件名・本文が入力済みの状態でメールアプリが開く。</div>
+          </div>
+        </div>
+
+        <!-- デモ -->
+        <div class="mock-ui space-y-3">
+          <div class="text-xs font-bold text-gray-400">実際に押せます（メールアプリが開きます）</div>
+          <a href="mailto:?subject=%E7%B5%B6%E7%B8%81%E7%9B%A3%E8%A6%96%E8%A3%85%E7%BD%AE%20%E8%A8%AD%E7%BD%AE%E5%AE%8C%E4%BA%86%E5%A0%B1%E5%91%8A&body=%E3%81%8A%E7%96%B2%E3%82%8C%E6%A7%98%E3%81%A7%E3%81%99%E3%80%82%0A%0A%E4%BB%A5%E4%B8%8B%E3%81%AE%E9%80%9A%E3%82%8A%E3%80%81%E8%A8%AD%E7%BD%AE%E3%81%8C%E5%AE%8C%E4%BA%86%E3%81%97%E3%81%BE%E3%81%97%E3%81%9F%E3%80%82%0A%0A%E7%8F%BE%E5%A0%B4%E5%90%8D%EF%BC%9A%0A%E8%A8%AD%E7%BD%AE%E6%97%A5%E6%99%82%EF%BC%9A%0A%E3%83%86%E3%82%B9%E3%83%88%E3%83%A1%E3%83%BC%E3%83%AB%E5%8F%97%E4%BF%A1%EF%BC%9A%E7%A2%BA%E8%AA%8D%E6%B8%88%E3%81%BF%0A%0A%E3%82%88%E3%82%8D%E3%81%97%E3%81%8F%E3%81%8A%E9%A1%98%E3%81%84%E3%81%84%E3%81%9F%E3%81%97%E3%81%BE%E3%81%99%E3%80%82"
+             class="flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 active:bg-green-700 text-white font-black text-lg py-4 px-6 rounded-xl w-full transition-colors">
+            <i data-lucide="send" class="w-6 h-6"></i>
+            <span>完了メールを送る</span>
+          </a>
+          <div class="bg-white border border-gray-200 rounded-lg p-3 text-xs text-gray-600 space-y-1.5">
+            <div class="font-bold text-gray-500 text-xs mb-1">↑ 押すと以下が自動入力されます</div>
+            <div><span class="font-bold text-gray-800">件名:</span> 絶縁監視装置 設置完了報告</div>
+            <div><span class="font-bold text-gray-800">本文:</span></div>
+            <div class="pl-3 text-gray-500 leading-relaxed">
+              お疲れ様です。<br>
+              以下の通り、設置が完了しました。<br>
+              <br>
+              現場名：___<br>
+              設置日時：___<br>
+              テストメール受信：確認済み
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <span class="effect-tag"><i data-lucide="check-circle" class="w-4 h-4"></i>報告漏れがなくなる</span>
+          <span class="effect-tag"><i data-lucide="check-circle" class="w-4 h-4"></i>書き方を覚えなくていい</span>
+          <span class="effect-tag"><i data-lucide="check-circle" class="w-4 h-4"></i>技術者の負担が減る</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- まとめ -->
+    <div class="bg-gradient-to-br from-blue-900 to-blue-700 rounded-xl p-5 text-white">
+      <div class="flex items-center gap-2 mb-3">
+        <i data-lucide="repeat-2" class="w-5 h-5 text-yellow-300"></i>
+        <span class="font-black text-lg">スキルを育てるサイクル</span>
+      </div>
+      <div class="flex items-center gap-2 text-base text-blue-100 flex-wrap">
+        <span class="bg-white/10 rounded-lg px-3 py-1.5 font-bold">図解を作る</span>
+        <i data-lucide="arrow-right" class="w-4 h-4 text-blue-300 flex-shrink-0"></i>
+        <span class="bg-white/10 rounded-lg px-3 py-1.5 font-bold">使いながら気づく</span>
+        <i data-lucide="arrow-right" class="w-4 h-4 text-blue-300 flex-shrink-0"></i>
+        <span class="bg-white/20 rounded-lg px-3 py-1.5 font-black text-white border border-white/30">スキルに書き足す</span>
+      </div>
+      <p class="mt-4 text-sm text-blue-200 leading-relaxed">
+        一度作って終わりではなく、使うたびに少しずつ良くなっていく。<br>
+        今回追加したこの3パターンも、次の図解では最初から出力に含まれる。
+      </p>
+    </div>
+
+  </main>
+
+  <script>
+    lucide.createIcons();
+
+    function toggleDemoCheck(el) {
+      el.classList.toggle('checked');
+      const icon = el.querySelector('.demo-check-icon');
+      if (el.classList.contains('checked')) {
+        icon.setAttribute('data-lucide', 'check-square');
+        icon.classList.remove('text-gray-400');
+        icon.classList.add('text-green-500');
+      } else {
+        icon.setAttribute('data-lucide', 'square');
+        icon.classList.remove('text-green-500');
+        icon.classList.add('text-gray-400');
+      }
+      lucide.createIcons();
+    }
+  </script>
+</body>
+</html>

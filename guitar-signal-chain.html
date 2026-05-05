@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ギター音作り シグナルチェーン図解</title>
+  <style>
+    :root {
+      --bg: #0f0f14;
+      --surface: #1a1a24;
+      --surface2: #22223a;
+      --accent: #e8a030;
+      --accent2: #7b68ee;
+      --text: #f0f0f0;
+      --muted: #8888aa;
+      --cable: #e8a030;
+      --cable-off: #2a2a3a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', sans-serif;
+      min-height: 100vh;
+      padding: 40px 20px 60px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    header p {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* ── Song selector ── */
+    .song-selector {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 32px;
+    }
+
+    .song-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--surface);
+      border: 1.5px solid #333355;
+      border-radius: 50px;
+      padding: 10px 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .song-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .song-btn.active {
+      background: linear-gradient(135deg, rgba(232,160,48,0.15), rgba(123,104,238,0.15));
+      border-color: var(--accent);
+      color: var(--text);
+      box-shadow: 0 0 16px rgba(232,160,48,0.2);
+    }
+
+    .song-btn .yt-icon {
+      font-size: 1rem;
+      opacity: 0.7;
+    }
+
+    .song-btn.active .yt-icon { opacity: 1; }
+
+    /* Selected song info bar */
+    .song-info-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(135deg, rgba(232,160,48,0.08), rgba(123,104,238,0.08));
+      border: 1px solid rgba(232,160,48,0.25);
+      border-radius: 12px;
+      padding: 12px 20px;
+      margin-bottom: 28px;
+      max-width: 640px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .song-info-bar.visible { display: flex; }
+
+    .song-info-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .song-info-sub {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .yt-link {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #ff0000;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 50px;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: opacity 0.2s;
+      flex-shrink: 0;
+    }
+
+    .yt-link:hover { opacity: 0.85; }
+
+    /* ── Chain layout ── */
+    .chain {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+
+    /* Source / Destination nodes */
+    .endpoint {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--surface2);
+      border: 2px solid var(--accent2);
+      border-radius: 50px;
+      padding: 14px 28px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent2);
+      letter-spacing: 0.08em;
+      transition: all 0.35s;
+    }
+
+    .endpoint .icon { font-size: 1.4rem; }
+
+    /* Cable connector between nodes */
+    .cable {
+      width: 4px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--cable), color-mix(in srgb, var(--cable) 60%, transparent));
+      border-radius: 2px;
+      position: relative;
+      transition: background 0.35s;
+    }
+
+    .cable.off {
+      background: linear-gradient(to bottom, var(--cable-off), transparent);
+    }
+
+    .cable::before,
+    .cable::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--cable);
+      transition: background 0.35s;
+    }
+
+    .cable.off::before,
+    .cable.off::after {
+      background: var(--cable-off);
+    }
+
+    .cable::before { top: -5px; }
+    .cable::after  { bottom: -5px; }
+
+    /* Pedal card */
+    .pedal {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      background: var(--surface);
+      border: 1.5px solid transparent;
+      border-radius: 16px;
+      padding: 18px 24px;
+      width: 100%;
+      max-width: 640px;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s, opacity 0.35s, filter 0.35s;
+      cursor: default;
+      position: relative;
+    }
+
+    .pedal:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    }
+
+    /* Pedal OFF state */
+    .pedal.pedal-off {
+      opacity: 0.28;
+      filter: grayscale(0.8);
+    }
+
+    .pedal.pedal-off:hover {
+      transform: none;
+      box-shadow: none;
+    }
+
+    /* ON indicator dot */
+    .on-indicator {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #4caf50;
+      box-shadow: 0 0 8px #4caf50;
+      opacity: 0;
+      transition: opacity 0.35s;
+    }
+
+    .pedal.pedal-on .on-indicator {
+      opacity: 1;
+    }
+
+    /* Category color theming */
+    .pedal[data-cat="tuner"]    { border-color: #4fc3f7; }
+    .pedal[data-cat="comp"]     { border-color: #81c784; }
+    .pedal[data-cat="boost"]    { border-color: #ffd54f; }
+    .pedal[data-cat="drive"]    { border-color: #ff8a65; }
+    .pedal[data-cat="dist"]     { border-color: #ef5350; }
+    .pedal[data-cat="amp"]      { border-color: #ce93d8; }
+    .pedal[data-cat="multi"]    { border-color: #7b68ee; }
+    .pedal[data-cat="volume"]   { border-color: #f06292; }
+
+    .pedal[data-cat="tuner"]:hover:not(.pedal-off)  { box-shadow: 0 8px 32px rgba(79,195,247,0.25); }
+    .pedal[data-cat="comp"]:hover:not(.pedal-off)   { box-shadow: 0 8px 32px rgba(129,199,132,0.25); }
+    .pedal[data-cat="boost"]:hover:not(.pedal-off)  { box-shadow: 0 8px 32px rgba(255,213,79,0.25); }
+    .pedal[data-cat="drive"]:hover:not(.pedal-off)  { box-shadow: 0 8px 32px rgba(255,138,101,0.25); }
+    .pedal[data-cat="dist"]:hover:not(.pedal-off)   { box-shadow: 0 8px 32px rgba(239,83,80,0.25); }
+    .pedal[data-cat="amp"]:hover:not(.pedal-off)    { box-shadow: 0 8px 32px rgba(206,147,216,0.25); }
+    .pedal[data-cat="multi"]:hover:not(.pedal-off)  { box-shadow: 0 8px 32px rgba(123,104,238,0.25); }
+    .pedal[data-cat="volume"]:hover:not(.pedal-off) { box-shadow: 0 8px 32px rgba(240,98,146,0.25); }
+
+    /* Pedal icon block */
+    .pedal-icon {
+      font-size: 2rem;
+      min-width: 52px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: var(--surface2);
+    }
+
+    /* Step badge */
+    .step-badge {
+      position: absolute;
+      top: -10px;
+      left: 20px;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      background: var(--accent);
+      color: #000;
+      border-radius: 20px;
+      padding: 2px 10px;
+    }
+
+    .pedal-info { flex: 1; }
+
+    .pedal-brand {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .pedal-name {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .pedal-cat-label {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 2px 10px;
+      border-radius: 20px;
+    }
+
+    .pedal[data-cat="tuner"]  .pedal-cat-label { background: rgba(79,195,247,0.15);  color: #4fc3f7; }
+    .pedal[data-cat="comp"]   .pedal-cat-label { background: rgba(129,199,132,0.15); color: #81c784; }
+    .pedal[data-cat="boost"]  .pedal-cat-label { background: rgba(255,213,79,0.15);  color: #ffd54f; }
+    .pedal[data-cat="drive"]  .pedal-cat-label { background: rgba(255,138,101,0.15); color: #ff8a65; }
+    .pedal[data-cat="dist"]   .pedal-cat-label { background: rgba(239,83,80,0.15);   color: #ef5350; }
+    .pedal[data-cat="amp"]    .pedal-cat-label { background: rgba(206,147,216,0.15); color: #ce93d8; }
+    .pedal[data-cat="multi"]  .pedal-cat-label { background: rgba(123,104,238,0.15); color: #7b68ee; }
+    .pedal[data-cat="volume"] .pedal-cat-label { background: rgba(240,98,146,0.15);  color: #f06292; }
+
+    .pedal-note {
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    @media (max-width: 500px) {
+      .pedal { padding: 14px 16px; gap: 14px; }
+      .pedal-name { font-size: 0.9rem; }
+      header h1 { font-size: 1.4rem; }
+      .song-info-bar { flex-direction: column; align-items: flex-start; }
+    }
+
+    /* Legend */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      justify-content: center;
+      margin-top: 48px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    /* ON/OFF hint */
+    .hint {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      margin-top: 16px;
+    }
+
+    .hint-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .hint-dot-on {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: #4caf50;
+      box-shadow: 0 0 6px #4caf50;
+    }
+
+    .hint-dot-off {
+      width: 10px; height: 10px;
+      border-radius: 50%;
+      background: #333355;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🎸 Guitar Signal Chain</h1>
+  <p>エフェクターボード シグナルチェーン図解</p>
+</header>
+
+<!-- Song selector buttons -->
+<div class="song-selector" id="songSelector"></div>
+
+<!-- Selected song info bar -->
+<div class="song-info-bar" id="songInfoBar">
+  <div>
+    <div class="song-info-title" id="songInfoTitle"></div>
+    <div class="song-info-sub">使用エフェクターをハイライト表示中</div>
+  </div>
+  <a class="yt-link" id="songYtLink" href="#" target="_blank" rel="noopener">
+    ▶ YouTubeで見る
+  </a>
+</div>
+
+<div class="chain" id="chain"></div>
+
+<div class="legend">
+  <div class="legend-item"><div class="legend-dot" style="background:#4fc3f7"></div>チューナー</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#81c784"></div>コンプレッサー</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#ffd54f"></div>ブースター</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#ff8a65"></div>オーバードライブ</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#ef5350"></div>ディストーション</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#ce93d8"></div>アンプシュミレーター</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#7b68ee"></div>マルチエフェクター</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#f06292"></div>ボリュームペダル</div>
+</div>
+
+<div class="hint" id="onOffHint" style="display:none;">
+  <div class="hint-item"><div class="hint-dot-on"></div>ON（使用）</div>
+  <div class="hint-item"><div class="hint-dot-off"></div>OFF（未使用）</div>
+</div>
+
+<footer>
+  <p>Signal flows top → bottom &nbsp;|&nbsp; 曲を選ぶと使用エフェクターが光ります</p>
+</footer>
+
+<script>
+  /* ─────────────────────────────────────────
+     ペダル定義（step番号がそのままIDになる）
+  ───────────────────────────────────────── */
+  const pedals = [
+    {
+      step: 1,
+      cat: "tuner",
+      icon: "🎯",
+      brand: "TC ELECTRONIC",
+      name: "Polytune 3",
+      catLabel: "チューナー",
+      note: "ポリフォニック対応 — 全弦同時チューニング可能"
+    },
+    {
+      step: 2,
+      cat: "comp",
+      icon: "📊",
+      brand: "BOSS",
+      name: "CP-1X Compressor",
+      catLabel: "コンプレッサー",
+      note: "マルチバンドコンプ — 弾き心地とサスティンをコントロール"
+    },
+    {
+      step: 3,
+      cat: "boost",
+      icon: "⬆️",
+      brand: "MXR",
+      name: "CSP027 Timmy Overdrive",
+      catLabel: "ブースター",
+      note: "クリーンブーストとして使用 — 後段の歪みをプッシュ"
+    },
+    {
+      step: 4,
+      cat: "drive",
+      icon: "🔥",
+      brand: "kgrharmony Craft shop",
+      name: "MOS Drive（3バンドEQ搭載）",
+      catLabel: "オーバードライブ",
+      note: "3バンドEQ内蔵 — メインの歪みとして使用"
+    },
+    {
+      step: 5,
+      cat: "dist",
+      icon: "💥",
+      brand: "PEDAL FREAKS",
+      name: "BE-1D",
+      catLabel: "ディストーション",
+      note: "ヘビーなサウンド用 — ディストーションチャンネル担当"
+    },
+    {
+      step: 6,
+      cat: "amp",
+      icon: "🔊",
+      brand: "STRYMON",
+      name: "IRIDIUM",
+      catLabel: "アンプシュミレーター",
+      note: "アンプ・キャビネット・マイクシミュを1台に集約"
+    },
+    {
+      step: 7,
+      cat: "multi",
+      icon: "🖥️",
+      brand: "Line 6",
+      name: "HX Stomp",
+      catLabel: "マルチエフェクター",
+      note: "モジュレーション・ディレイ・リバーブ等を担当"
+    },
+    {
+      step: 8,
+      cat: "volume",
+      icon: "🦶",
+      brand: "BOSS",
+      name: "FV-500L",
+      catLabel: "ボリュームペダル",
+      note: "最終段でマスターボリュームをコントロール"
+    },
+  ];
+
+  /* ─────────────────────────────────────────
+     曲データ
+     onSteps: ONにするSTEP番号の配列
+  ───────────────────────────────────────── */
+  const songs = [
+    {
+      id: "tsumetai-hoho",
+      title: "冷たい頬",
+      url: "https://youtu.be/AiFGsavCdtY",
+      onSteps: [1, 2, 6],
+    },
+    // ↓ 曲を追加する場合はここにコピーして追記
+    // {
+    //   id: "song-id",
+    //   title: "曲名",
+    //   url: "https://youtu.be/xxxxx",
+    //   onSteps: [1, 2, 3, 6, 7, 8],
+    // },
+  ];
+
+  /* ─────────────────────────────────────────
+     DOM 構築
+  ───────────────────────────────────────── */
+  const chain = document.getElementById('chain');
+  const pedalCards = [];
+  const cables = [];
+
+  // Guitar (source)
+  const guitar = document.createElement('div');
+  guitar.className = 'endpoint';
+  guitar.innerHTML = '<span class="icon">🎸</span> GUITAR';
+  chain.appendChild(guitar);
+
+  pedals.forEach((p) => {
+    const cable = document.createElement('div');
+    cable.className = 'cable';
+    chain.appendChild(cable);
+    cables.push(cable);
+
+    const card = document.createElement('div');
+    card.className = 'pedal';
+    card.setAttribute('data-cat', p.cat);
+    card.setAttribute('data-step', p.step);
+    card.innerHTML = `
+      <div class="step-badge">STEP ${p.step}</div>
+      <div class="on-indicator"></div>
+      <div class="pedal-icon">${p.icon}</div>
+      <div class="pedal-info">
+        <div class="pedal-brand">${p.brand}</div>
+        <div class="pedal-name">${p.name}</div>
+        <span class="pedal-cat-label">${p.catLabel}</span>
+        <div class="pedal-note">${p.note}</div>
+      </div>
+    `;
+    chain.appendChild(card);
+    pedalCards.push(card);
+  });
+
+  const lastCable = document.createElement('div');
+  lastCable.className = 'cable';
+  chain.appendChild(lastCable);
+  cables.push(lastCable);
+
+  const output = document.createElement('div');
+  output.className = 'endpoint';
+  output.innerHTML = '<span class="icon">🎧</span> OUTPUT / PA / REC';
+  chain.appendChild(output);
+
+  /* ─────────────────────────────────────────
+     曲ボタン生成
+  ───────────────────────────────────────── */
+  const selector = document.getElementById('songSelector');
+  let activeBtn = null;
+
+  songs.forEach((song) => {
+    const btn = document.createElement('button');
+    btn.className = 'song-btn';
+    btn.setAttribute('data-id', song.id);
+    btn.innerHTML = `<span class="yt-icon">🎵</span>${song.title}`;
+    btn.addEventListener('click', () => selectSong(song, btn));
+    selector.appendChild(btn);
+  });
+
+  /* ─────────────────────────────────────────
+     ON/OFFアニメーション
+  ───────────────────────────────────────── */
+  function selectSong(song, btn) {
+    // 同じ曲を再クリックで解除
+    if (activeBtn === btn) {
+      clearSelection();
+      return;
+    }
+
+    if (activeBtn) activeBtn.classList.remove('active');
+    btn.classList.add('active');
+    activeBtn = btn;
+
+    // info bar
+    document.getElementById('songInfoTitle').textContent = `🎵 ${song.title}`;
+    document.getElementById('songYtLink').href = song.url;
+    document.getElementById('songInfoBar').classList.add('visible');
+    document.getElementById('onOffHint').style.display = 'flex';
+
+    const onSet = new Set(song.onSteps);
+
+    pedalCards.forEach((card) => {
+      const step = parseInt(card.getAttribute('data-step'));
+      if (onSet.has(step)) {
+        card.classList.remove('pedal-off');
+        card.classList.add('pedal-on');
+      } else {
+        card.classList.remove('pedal-on');
+        card.classList.add('pedal-off');
+      }
+    });
+
+    // ケーブルも on/off で色変え（ペダルiの後ろのケーブルはcables[i]）
+    cables.forEach((cable, i) => {
+      // cables[0]はギター→STEP1、cables[n-1]はSTEP8→OUTPUT
+      const prevStep = i;      // 0=ギター出口、1=STEP1出口 ...
+      const nextStep = i + 1;  // 1=STEP1入口、2=STEP2入口 ...
+      const active = (prevStep === 0 || onSet.has(prevStep)) &&
+                     (nextStep > pedals.length || onSet.has(nextStep));
+      cable.classList.toggle('off', !active);
+    });
+  }
+
+  function clearSelection() {
+    if (activeBtn) activeBtn.classList.remove('active');
+    activeBtn = null;
+    document.getElementById('songInfoBar').classList.remove('visible');
+    document.getElementById('onOffHint').style.display = 'none';
+    pedalCards.forEach((card) => {
+      card.classList.remove('pedal-on', 'pedal-off');
+    });
+    cables.forEach((cable) => cable.classList.remove('off'));
+  }
+</script>
+
+</body>
+</html>
